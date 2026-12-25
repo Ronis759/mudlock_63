@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUDLOCK 63 — играть онлайн</title>
+<meta name="description" content="MUDLOCK 63 — 3D-игра про внедорожник на северном хребте: грязь, бревенчатый мост, болото, зомби и снежный подъём.">
+<meta property="og:title" content="MUDLOCK 63">
+<meta property="og:description" content="Пять этапов, одна трасса. Запустите заезд прямо в браузере.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26333b 0%,#11171b 55%,#0a0d10 100%);color:#f2f6f8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(620px,100%);background:rgba(18,24,28,.86);border:1px solid rgba(255,190,36,.28);border-radius:20px;padding:38px 36px;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;text-align:center}
+.tag{display:inline-block;letter-spacing:.22em;font-size:11px;font-weight:700;color:#ffbe24;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(40px,9vw,68px);letter-spacing:.02em;line-height:1;color:#ffbe24;font-weight:900}
+.sub{margin:14px 0 26px;color:#b9c8d0;font-size:15px}
+.stages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px}
+.stages span{padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:12px;color:#dbe6ec;background:rgba(255,255,255,.04)}
+.stages span b{color:#ffbe24;margin-right:6px}
+.play{display:inline-flex;align-items:center;gap:12px;background:#ffbe24;color:#13191c;font-weight:900;font-size:18px;letter-spacing:.04em;text-decoration:none;padding:16px 40px;border-radius:10px;box-shadow:0 10px 30px rgba(255,190,36,.28);transition:transform .15s,box-shadow .15s}
+.play:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,190,36,.42)}
+.note{margin-top:22px;font-size:12px;color:#81939d}
+.note a{color:#a9bfca}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="tag">Северный хребет · 5 этапов</div>
+ <h1>MUDLOCK 63</h1>
+ <p class="sub">Внедорожник, грязь и пять испытаний на одной трассе. Выберите этап и прорвитесь до финиша.</p>
+ <div class="stages">
+  <span><b>01</b>Грязевая колея</span>
+  <span><b>02</b>Бревенчатый мост</span>
+  <span><b>03</b>Болотный брод</span>
+  <span><b>04</b>Зомби</span>
+  <span><b>05</b>Снежный подъём</span>
+ </div>
+ <a class="play" href="game.html">▶ ИГРАТЬ</a>
+ <p class="note">Управление: W A S D · Q полный привод · E блокировка · Shift пониженная · F лебёдка · H помощь<br>
+ Исходный код: <a href="https://github.com/Ronis759/mudlock_63">github.com/Ronis759/mudlock_63</a></p>
+</main>
+</body>
+</html>
