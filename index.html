@@ -57,7 +57,14 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0){
  document.getElementById('installTip').style.display='block';
 }
 if('serviceWorker' in navigator){
- addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ addEventListener('load',async()=>{
+  try{
+   const had=!!navigator.serviceWorker.controller;
+   const reg=await navigator.serviceWorker.register('./sw.js');
+   reg.update();setInterval(()=>reg.update(),60000);
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload()});
+  }catch{}
+ });
 }
 </script>
 </body>

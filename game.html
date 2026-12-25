@@ -300,7 +300,7 @@ const progress=(pct,label)=>{
  if(label&&lblEl)lblEl.textContent=label;
  return new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))
 };
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{});
 window.addEventListener('error',e=>fail(e.error||e));
 window.addEventListener('unhandledrejection',e=>fail(e.reason));
 // Same pinned CDN release, packed so a downloaded copy works without a connection.
