@@ -39,7 +39,7 @@ h1{font-size:clamp(42px,9vw,70px);line-height:1;color:#ffbe24;font-weight:900;le
    <p>Управление с клавиатуры: W A S D, Q полный привод, E блокировка, Shift пониженная, F лебёдка.</p>
    <span class="go">Открыть игру →</span>
   </a>
-  <a class="card" href="ios/">
+  <a class="card" id="iosCard" href="ios/">
    <div class="ico">▯</div>
    <span class="badge" id="iosBadge">iPhone / iPad</span>
    <h2>Для iPhone</h2>
@@ -51,7 +51,7 @@ h1{font-size:clamp(42px,9vw,70px);line-height:1;color:#ffbe24;font-weight:900;le
 </main>
 <script>
 const touch='ontouchstart' in window||navigator.maxTouchPoints>0;
-if(touch){document.getElementById('iosBadge').textContent='Рекомендуется для вас';}
+if(touch){document.getElementById('iosBadge').textContent='Рекомендуется для вас';}document.getElementById('iosBadge').style.background='rgba(255,190,36,.14)';document.getElementById('iosCard').style.borderColor='#ffbe24';
 else{document.getElementById('winBadge').textContent='Рекомендуется для вас';}
 if('serviceWorker' in navigator){
  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{}));
