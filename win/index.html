@@ -2,14 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MUDLOCK 63">
-<meta name="theme-color" content="#10181a">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>MUDLOCK 63 — Северный хребет</title>
 <link rel="icon" href="data:,">
 <style>
@@ -156,49 +149,6 @@ h2{font-size:30px;margin:12px 0 18px;text-transform:uppercase;letter-spacing:.03
 #edition.challenge{color:#90f6e5}
 @media(max-aspect-ratio:6/5){#targetTime{right:var(--edge);left:auto;top:calc(3vh + 58px);transform:none;font-size:10px}}
 @media(max-height:670px){#modal .sheet{padding:16px}#modal .line{padding:6px 0}#modal h2{margin:6px 0 10px;font-size:22px}#modal .start{margin-top:11px;height:43px}#modal #exitRun{margin-top:8px;padding:10px 12px}#finishTime{font-size:32px;margin-bottom:8px}#main #edition.challenge{display:flex;font-size:9px}}
-
-
-/* ===== ?????????? ????????? ?????: ???????? ?????, ?????? ????? ===== */
-html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-body.touch{-webkit-user-select:none;user-select:none}
-#touchUI{z-index:7;pointer-events:none;position:fixed;inset:0;display:none}
-body.touch #touchUI{display:block}
-body.touch #hud #drive{display:none}
-body.touch #hud #tele{right:calc(14px + env(safe-area-inset-right));bottom:auto;top:calc(58px + env(safe-area-inset-top));width:158px;padding:8px 12px}
-body.touch #hud #speed{font-size:34px;min-width:42px}
-body.touch #hud #route{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));padding:6px 12px}
-body.touch #hud .chrono{top:calc(8px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);padding:5px 10px;font-size:14px}
-body.touch #hud .message{bottom:calc(168px + env(safe-area-inset-bottom));width:min(56vw,420px);font-size:11px;padding:7px 10px}
-body.touch #chrome{padding-top:calc(6px + env(safe-area-inset-top));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
-body.touch #brand{font-size:10px;gap:7px;height:30px}
-body.touch #brand svg{width:28px;height:20px}
-body.touch .tool{width:34px;height:34px}
-/* ????????: ??????????????, ?? ??????????? ?????? */
-#stickBase{position:fixed;left:calc(26px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));
- width:128px;height:128px;border-radius:50%;pointer-events:auto;touch-action:none;
- background:radial-gradient(circle,rgba(16,26,30,.28) 0%,rgba(12,20,24,.36) 62%,rgba(12,20,24,.14) 100%);
- border:1px solid rgba(255,255,255,.16);box-shadow:0 0 24px rgba(0,0,0,.16) inset}
-#stickBase:before,#stickBase:after{content:"";position:absolute;background:rgba(255,255,255,.12);pointer-events:none}
-#stickBase:before{left:50%;top:14px;bottom:14px;width:1px}
-#stickBase:after{top:50%;left:14px;right:14px;height:1px}
-#stickKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,rgba(255,214,120,.92),rgba(255,186,50,.72));
- border:1px solid rgba(255,235,180,.75);box-shadow:0 3px 14px rgba(0,0,0,.35);transition:transform .04s linear}
-#stickBase.active #stickKnob{background:radial-gradient(circle at 35% 30%,rgba(255,226,150,.98),rgba(255,186,50,.9))}
-#stickBase .stickHint{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font:600 9px var(--font);letter-spacing:.14em;color:rgba(255,255,255,.45);pointer-events:none}
-/* ?????? ?????: AWD, ????., LOW, ??????? */
-#tSwitches{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
- display:flex;gap:8px;pointer-events:auto}
-#tSwitches .tpad{position:relative;min-width:88px;height:46px;padding:0 14px;border-radius:10px;font-size:11px;
- background:rgba(12,20,24,.46);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);color:#e6eff2}
-#tSwitches .tpad.on{background:rgba(255,186,50,.92);color:#14191b;border-color:#ffda7c}
-#tSwitches .tpad.press{transform:scale(.95)}
-/* ????? ?????????? ??????????? */
-#rotateTip{position:fixed;z-index:20;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at 50% 42%,#1a2a2e,#0a1114 75%);pointer-events:auto;text-align:center;padding:24px}
-#rotateTip.show{display:grid}
-#rotateTip .tipIcon{font-size:50px;color:var(--accent);margin-bottom:14px}
-#rotateTip b{display:block;font-size:20px;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
-#rotateTip span{font-size:13px;color:#b7c6cc;display:block;max-width:300px}
 </style></head>
 <body>
 <canvas id="world"></canvas><div class="full" id="vignette"></div>
@@ -249,19 +199,21 @@ body.touch .tool{width:34px;height:34px}
 <div id="modal" class="full" hidden><div class="sheet">
  <div class="kicker" id="caption">Северный хребет</div>
  <div id="controls">
- <h2>??????????</h2>
- <div class="line">??? / ?????? ? ?????? ???<span>???????? ?????? / ????? &nbsp;?&nbsp; W S</span></div>
- <div class="line">???????<span>???????? ????? / ?????? &nbsp;?&nbsp; A D</span></div>
- <div class="line">?????? ?????? / ??????????<span>AWD &nbsp;?&nbsp; ????. &nbsp;?&nbsp; Q / E</span></div>
- <div class="line">?????????? ????????<span>LOW &nbsp;?&nbsp; Shift</span></div>
- <div class="line">???????? / ???????? ???????<span>??????? &nbsp;?&nbsp; F</span></div>
- <div class="line">?????? / ????<span>????? ?? ?????? &nbsp;?&nbsp; C / L</span></div>
- <div class="line">????? / ????<span>?????? ?????? &nbsp;?&nbsp; H / M</span></div>
- <div class="line">??????? ?? ???????<span>Backspace</span></div>
- <div class="line">????? ?????<span>1-9 ? ????</span></div>
- <div class="line">????? ??????<span> Tab</span></div>
- <div class="line">????? ?????<span>R</span></div>
- <div class="line">?????? / ?????? ????<span>V &nbsp;?&nbsp; U</span></div>
+ <h2>Управление</h2>
+ <div class="line">Газ / тормоз и задний ход<span>W S &nbsp; / &nbsp; ↑ ↓</span></div>
+ <div class="line">Поворот<span>A D &nbsp; / &nbsp; ← →</span></div>
+ <div class="line">Полный привод / блокировка<span>Q &nbsp; / &nbsp; E</span></div>
+ <div class="line">Пониженная передача<span>Зажать Shift</span></div>
+ <div class="line">Зацепить дерево / отцепить трос<span>F</span></div>
+ <div class="line">Смена камеры / фары<span>C &nbsp; / &nbsp; L</span></div>
+ <div class="line">Обзор / зум<span>Мышь / колесо</span></div>
+ <div class="line">К последним воротам<span>Backspace</span></div>
+ <div class="line">Выбрать этап в меню<span>1–9</span></div>
+ <div class="line">Сменить машину в меню<span>Tab</span></div>
+  <div class="line">Начать заново<span>R</span></div>
+ <div class="line">Призрак соперника<span>G</span></div>
+ <div class="line">Киноповтор / скрыть интерфейс<span>V &nbsp; / &nbsp; U</span></div>
+ <div class="line">Пауза / звук<span>H &nbsp; / &nbsp; M</span></div>
  </div>
  <div id="finish" hidden><h2>Маршрут пройден</h2><div id="finishTime"></div><div id="splits"></div><div id="verdict" hidden></div>
   <div id="finishActions"><button id="reviewFinish">Повтор <kbd>V</kbd></button>
@@ -270,20 +222,6 @@ body.touch .tool{width:34px;height:34px}
  <button class="start" id="back">Продолжить</button>
  <button class="secondary" id="exitRun" hidden>Завершить и выйти</button>
 </div></div>
-
-<div id="touchUI">
- <div id="stickBase" aria-label="Джойстик управления">
-  <div id="stickKnob"></div>
-  <div class="stickHint">РУЛЬ / ГАЗ</div>
- </div>
- <div id="tSwitches">
-  <button class="tpad" id="tAwd" aria-label="Полный привод">AWD</button>
-  <button class="tpad" id="tDiff" aria-label="Блокировка">БЛОК.</button>
-  <button class="tpad" id="tLow" aria-label="Пониженная">LOW</button>
-  <button class="tpad" id="tWinch" aria-label="Лебёдка">ЛЕБЁДКА</button>
- </div>
-</div>
-<div id="rotateTip"><div><div class="tipIcon">⟳</div><b>Поверните устройство</b><span>Игра работает только в горизонтальном режиме. Поверните телефон или планшет боком.</span></div></div>
 <div id="loading" class="full"><div class="loadBox"><div class="loadBrand">MUDLOCK<span>63</span></div><div id="loadPct">0%</div><div class="loadTrack"><div id="loadBar"></div></div><div id="loadLabel">Подготовка…</div></div></div>
 <script id="challengeData" type="application/json"></script>
 <script type="module">
@@ -300,7 +238,6 @@ const progress=(pct,label)=>{
  if(label&&lblEl)lblEl.textContent=label;
  return new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))
 };
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{});
 window.addEventListener('error',e=>fail(e.error||e));
 window.addEventListener('unhandledrejection',e=>fail(e.reason));
 // Same pinned CDN release, packed so a downloaded copy works without a connection.
@@ -322,7 +259,6 @@ async function loadThree(){
  }finally{for(let url of urls)URL.revokeObjectURL(url)}
 }
 await progress(6,'Загрузка движка 3D…');
-const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0||location.search.includes('mobile');
 const T=await loadThree();
 await progress(20,'Генерация материалов…');
 const {sin,cos,abs,min,max,sqrt,PI,exp,floor,hypot}=Math,TAU=PI*2,V=T.Vector3,C=T.Color,up=new V(0,1,0);
@@ -335,7 +271,7 @@ function noise(x,y,n=256){
  let a=i&(n-1),b=(i+1)&(n-1),c=(j&(n-1))*256,d=((j+1)&(n-1))*256;
  return mix(mix(noiseTable[a+c],noiseTable[b+c],u),mix(noiseTable[a+d],noiseTable[b+d],u),v)
 }
-const gl=new T.WebGLRenderer({canvas:$('world'),antialias:!isTouch,powerPreference:'high-performance',alpha:false});
+const gl=new T.WebGLRenderer({canvas:$('world'),antialias:true,powerPreference:'high-performance',alpha:false});
 gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.04;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.045,245),clock={value:0};
 scene.fog=new T.FogExp2(0xffd69e,.026);
@@ -4217,7 +4153,7 @@ function hud(){
   let msg='';
   if(v.s>cp.s+1.6||abs(v.x-road(v.s))>5.1)msg='Вне маршрута  ·  Backspace для возврата';
   else if(v.anchor)msg='Тяга  '+Math.round(v.tension*12.67)+' кН   ·   F отцепить';
-  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  AWD':!v.diff?'Включите БЛОК.':!v.low?'Включите LOW для тяги':'Нажмите ЛЕБЁДКА';
+  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  Q полный привод':!v.diff?'E блокировка дифференциала':!v.low?'Удерживайте Shift для тяги':'F зацепить лебёдку';
   else if(v.s>57&&v.s<64)msg='Сбавьте скорость перед мостом';
   else if(v.s>160&&v.s<205&&abs(v.speed)<1.6)msg='Зомби рядом  ·  Не останавливайтесь';
   else if(v.s>216&&v.s<280&&ice(v.x,v.s)>.42)msg='Гололёд  ·  Держите прямо, не тормозите резко';
@@ -4271,66 +4207,6 @@ $('world').onpointerdown=e=>{if(mode==='drive'&&!cam||mode==='replay'){drag=[e.c
 $('world').onpointermove=e=>{if(drag){orbit-=(e.clientX-drag[0])*.008;elevation=clamp(elevation+(e.clientY-drag[1])*.016,-1.9,4);drag=[e.clientX,e.clientY]}};
 $('world').onpointerup=$('world').onpointercancel=()=>{drag=null};
 $('world').onwheel=e=>{if(mode==='drive'&&!cam||mode==='replay')zoom=clamp(zoom+e.deltaY*.0008,.55,1.74)};
-
-
-// ===== ?????????? ????????? ?????: ???????? + ?????? ?????? =====
-if(isTouch){
- document.body.classList.add('touch');
- const tip=$('rotateTip');
- const checkOrientation=()=>{
-  const landscape=innerWidth>innerHeight;
-  tip.classList.toggle('show',!landscape);
-  if(!landscape){keys.clear();stickReset()}
- };
- window.addEventListener('orientationchange',()=>setTimeout(checkOrientation,120));
- window.addEventListener('resize',checkOrientation);
- setInterval(checkOrientation,400);
- // ????????????? ?????
- const toggle=(id,fn)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn();el.classList.add('press');setTimeout(()=>el.classList.remove('press'),130)})};
- toggle('tAwd',()=>{state.awd=!state.awd;sound.knock(1.55)});
- toggle('tDiff',()=>{state.diff=!state.diff;sound.knock(1)});
- toggle('tLow',()=>{state.low=!state.low;sound.knock(1.2)});
- toggle('tWinch',()=>hook());
- setInterval(()=>{
-  $('tAwd').classList.toggle('on',!!state.awd);
-  $('tDiff').classList.toggle('on',!!state.diff);
-  $('tLow').classList.toggle('on',!!state.low);
-  $('tWinch').classList.toggle('on',!!state.anchor);
- },120);
- for(const [id,fn] of [['awd',()=>{state.awd=!state.awd;sound.knock(1.55)}],['diff',()=>{state.diff=!state.diff;sound.knock(1)}],['low',()=>{state.low=!state.low;sound.knock(1.2)}],['winch',()=>hook()]]){
-  $(id).addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){e.preventDefault();e.stopPropagation();fn()}})
- }
- // ???????? ????????: Y -> ???/??????, X -> ???????
- const base=$('stickBase'),knob=$('stickKnob');
- let stickId=null,stickX=0,stickY=0;
- const R=44,DEAD=.16;
- function stickReset(){
-  stickId=null;stickX=stickY=0;base.classList.remove('active');
-  knob.style.transform='translate(0px,0px)';
-  keys.delete('KeyW');keys.delete('KeyS');keys.delete('KeyA');keys.delete('KeyD')
- }
- function stickMove(e){
-  const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  let dx=e.clientX-cx,dy=e.clientY-cy,len=hypot(dx,dy);
-  if(len>R){dx=dx/len*R;dy=dy/len*R;len=R}
-  knob.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
-  const nx=dx/R,ny=dy/R;
-  stickX=abs(nx)>DEAD?nx:0;stickY=abs(ny)>DEAD?ny:0;
-  keys.delete('KeyW');keys.delete('KeyS');keys.delete('KeyA');keys.delete('KeyD');
-  if(stickY<0)keys.add('KeyW'); else if(stickY>0)keys.add('KeyS');
-  if(stickX<0)keys.add('KeyA'); else if(stickX>0)keys.add('KeyD');
- }
- base.addEventListener('pointerdown',e=>{
-  e.preventDefault();e.stopPropagation();
-  stickId=e.pointerId;try{base.setPointerCapture(e.pointerId)}catch{}base.classList.add('active');stickMove(e)
- });
- base.addEventListener('pointermove',e=>{if(e.pointerId===stickId){e.preventDefault();stickMove(e)}});
- base.addEventListener('pointerup',e=>{if(e.pointerId===stickId)stickReset()});
- base.addEventListener('pointercancel',e=>{if(e.pointerId===stickId)stickReset()});
- base.addEventListener('lostpointercapture',()=>{if(stickId!==null)stickReset()});
- checkOrientation();
-}
-
 // Reuse a static shadow map. Under sustained load, stagger offscreen passes
 // instead of reducing the resolution or slowing the fixed-step simulation.
 const passes=(()=>{
@@ -4364,7 +4240,7 @@ const passes=(()=>{
 })();
 let frameId=0,previous=0,bank=0;
 function resize(){
- const w=innerWidth,h=innerHeight;const maxDPR=isTouch?1.25:1.5;gl.setPixelRatio(min(devicePixelRatio,maxDPR,2048/w));gl.setSize(w,h,false);camera.aspect=w/h;
+ const w=innerWidth,h=innerHeight;gl.setPixelRatio(min(devicePixelRatio,1.5,2048/w));gl.setSize(w,h,false);camera.aspect=w/h;
  snap=true;frameId=0
 }
 window.addEventListener('resize',resize);

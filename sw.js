@@ -1,6 +1,6 @@
-// Обновление PWA: сначала сеть (всегда свежая игра), кэш — только если нет сети.
-const CACHE='mudlock63-v2';
-const ASSETS=['./','./index.html','./game.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+// Корневой SW: network-first, чтобы заставка выбора версии обновлялась сразу.
+const CACHE='mudlock63-root-v3';
+const ASSETS=['./','./index.html'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))
 });
@@ -14,6 +14,6 @@ self.addEventListener('fetch',e=>{
   fetch(req).then(res=>{
    if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy))}
    return res
-  }).catch(()=>caches.match(req).then(hit=>hit||(req.mode==='navigate'?caches.match('./index.html'):Response.error())))
+  }).catch(()=>caches.match(req))
  )
 });
