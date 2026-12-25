@@ -1,0 +1,17 @@
+{
+  "name": "MUDLOCK 63 — Северный хребет",
+  "short_name": "MUDLOCK 63",
+  "description": "3D-игра про внедорожник: грязь, мост, болото, зомби, снежный подъём и водопад",
+  "start_url": "./?pwa=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10181a",
+  "theme_color": "#10181a",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any apple-touch-icon" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

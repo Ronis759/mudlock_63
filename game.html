@@ -2,7 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MUDLOCK 63">
+<meta name="theme-color" content="#10181a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>MUDLOCK 63 — Северный хребет</title>
 <link rel="icon" href="data:,">
 <style>
@@ -149,6 +156,53 @@ h2{font-size:30px;margin:12px 0 18px;text-transform:uppercase;letter-spacing:.03
 #edition.challenge{color:#90f6e5}
 @media(max-aspect-ratio:6/5){#targetTime{right:var(--edge);left:auto;top:calc(3vh + 58px);transform:none;font-size:10px}}
 @media(max-height:670px){#modal .sheet{padding:16px}#modal .line{padding:6px 0}#modal h2{margin:6px 0 10px;font-size:22px}#modal .start{margin-top:11px;height:43px}#modal #exitRun{margin-top:8px;padding:10px 12px}#finishTime{font-size:32px;margin-bottom:8px}#main #edition.challenge{display:flex;font-size:9px}}
+
+/* ===== ????????? ????????? ?????????? ===== */
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body.touch{-webkit-user-select:none;user-select:none}
+#touchUI{z-index:7;pointer-events:none;display:none;position:fixed;inset:0}
+body.touch #touchUI{display:block}
+body.touch #hud #drive{display:none}
+body.touch #hud #tele{right:calc(10px + env(safe-area-inset-right));bottom:auto;top:calc(64px + env(safe-area-inset-top));width:150px;padding:8px 10px}
+body.touch #hud #speed{font-size:32px;min-width:38px}
+body.touch #hud #route{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));padding:5px 10px}
+body.touch #hud .chrono{top:calc(8px + env(safe-area-inset-top));left:auto;right:calc(168px + env(safe-area-inset-right));transform:none;padding:5px 9px;font-size:14px}
+body.touch #hud .message{bottom:calc(170px + env(safe-area-inset-bottom));width:min(78vw,420px);font-size:11px;padding:7px 10px}
+body.touch #chrome{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+body.touch #brand{font-size:10px;gap:7px;height:32px}
+body.touch #brand svg{width:30px;height:22px}
+body.touch .tool{width:34px;height:34px}
+.tpad{position:relative;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;
+ border:1px solid rgba(255,255,255,.28);background:rgba(12,20,23,.56);backdrop-filter:blur(8px);color:#fff;
+ font:700 12px var(--font);letter-spacing:.06em;text-transform:uppercase;border-radius:14px;transition:background .08s,border-color .08s,transform .08s}
+.tpad.press{background:rgba(255,186,50,.9);color:#13191c;border-color:#ffda7c;transform:scale(.96)}
+#tSteer{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));width:178px;height:132px;border-radius:22px;padding:8px;gap:8px;background:none;border-color:transparent;backdrop-filter:none;pointer-events:none;display:flex}
+#tSteer .tpad{position:relative;flex:1;height:100%;font-size:22px;border-radius:16px}
+#tGas{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;font-size:13px;background:rgba(255,186,50,.28);border-color:#ffba3288;color:#ffd47a}
+#tBrake{position:fixed;right:calc(96px + env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;font-size:11px}
+#tSwitches{position:fixed;left:calc(198px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,62px);gap:6px;pointer-events:auto}
+#tSwitches .tpad{position:relative;height:38px;font-size:10px;border-radius:9px;padding:0 4px}
+#tSwitches .tpad.on{background:#ffba32;color:#13191c;border-color:#ffda7c}
+#rotateTip{position:fixed;z-index:12;inset:0;display:none;place-items:center;background:rgba(6,12,14,.92);pointer-events:auto;text-align:center;padding:24px}
+#rotateTip.show{display:grid}
+#rotateTip .tipIcon{font-size:46px;color:var(--accent);margin-bottom:12px}
+#rotateTip b{display:block;font-size:18px;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
+#rotateTip span{font-size:12px;color:#b7c6cc;display:block;margin-bottom:18px;max-width:280px}
+#rotateTip button{background:var(--accent);color:#13191c;padding:12px 22px;border-radius:6px;font-weight:800;font-size:12px}
+@media(orientation:portrait){
+ #tSteer{bottom:calc(200px + env(safe-area-inset-bottom));width:150px;height:112px}
+ #tGas{right:calc(10px + env(safe-area-inset-right));bottom:calc(224px + env(safe-area-inset-bottom));width:72px;height:72px}
+ #tBrake{right:calc(92px + env(safe-area-inset-right));bottom:calc(222px + env(safe-area-inset-bottom));width:60px;height:60px}
+ #tSwitches{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr)}
+ #tSwitches .tpad{height:46px}
+ body.touch #hud .message{bottom:calc(292px + env(safe-area-inset-bottom));width:min(84vw,420px)}
+}
+@media(max-height:460px){
+ #tSteer{height:110px;width:150px}
+ #tGas{width:66px;height:66px;bottom:calc(86px + env(safe-area-inset-bottom))}
+ #tBrake{width:56px;height:56px;bottom:calc(86px + env(safe-area-inset-bottom))}
+ #tSwitches .tpad{height:34px}
+}
 </style></head>
 <body>
 <canvas id="world"></canvas><div class="full" id="vignette"></div>
@@ -199,21 +253,19 @@ h2{font-size:30px;margin:12px 0 18px;text-transform:uppercase;letter-spacing:.03
 <div id="modal" class="full" hidden><div class="sheet">
  <div class="kicker" id="caption">Северный хребет</div>
  <div id="controls">
- <h2>Управление</h2>
- <div class="line">Газ / тормоз и задний ход<span>W S &nbsp; / &nbsp; ↑ ↓</span></div>
- <div class="line">Поворот<span>A D &nbsp; / &nbsp; ← →</span></div>
- <div class="line">Полный привод / блокировка<span>Q &nbsp; / &nbsp; E</span></div>
- <div class="line">Пониженная передача<span>Зажать Shift</span></div>
- <div class="line">Зацепить дерево / отцепить трос<span>F</span></div>
- <div class="line">Смена камеры / фары<span>C &nbsp; / &nbsp; L</span></div>
- <div class="line">Обзор / зум<span>Мышь / колесо</span></div>
- <div class="line">К последним воротам<span>Backspace</span></div>
- <div class="line">Выбрать этап в меню<span>1–9</span></div>
- <div class="line">Сменить машину в меню<span>Tab</span></div>
-  <div class="line">Начать заново<span>R</span></div>
- <div class="line">Призрак соперника<span>G</span></div>
- <div class="line">Киноповтор / скрыть интерфейс<span>V &nbsp; / &nbsp; U</span></div>
- <div class="line">Пауза / звук<span>H &nbsp; / &nbsp; M</span></div>
+ <h2>??????????</h2>
+ <div class="line">??? / ?????? ? ?????? ???<span>?????? ??? / ?????? &nbsp;?&nbsp; W S</span></div>
+ <div class="line">???????<span>? ? &nbsp;?&nbsp; A D</span></div>
+ <div class="line">?????? ?????? / ??????????<span>AWD &nbsp;?&nbsp; ????. &nbsp;?&nbsp; Q / E</span></div>
+ <div class="line">?????????? ????????<span>LOW &nbsp;?&nbsp; Shift</span></div>
+ <div class="line">???????? / ???????? ???????<span>??????? &nbsp;?&nbsp; F</span></div>
+ <div class="line">?????? / ????<span>????? ?? ?????? &nbsp;?&nbsp; C / L</span></div>
+ <div class="line">????? / ????<span>?????? ?????? &nbsp;?&nbsp; H / M</span></div>
+ <div class="line">??????? ?? ???????<span>Backspace</span></div>
+ <div class="line">????? ?????<span>1-9 ? ????</span></div>
+ <div class="line">????? ??????<span> Tab</span></div>
+ <div class="line">????? ?????<span>R</span></div>
+ <div class="line">?????? / ?????? ????<span>V &nbsp;?&nbsp; U</span></div>
  </div>
  <div id="finish" hidden><h2>Маршрут пройден</h2><div id="finishTime"></div><div id="splits"></div><div id="verdict" hidden></div>
   <div id="finishActions"><button id="reviewFinish">Повтор <kbd>V</kbd></button>
@@ -222,6 +274,21 @@ h2{font-size:30px;margin:12px 0 18px;text-transform:uppercase;letter-spacing:.03
  <button class="start" id="back">Продолжить</button>
  <button class="secondary" id="exitRun" hidden>Завершить и выйти</button>
 </div></div>
+<div id="touchUI">
+ <div id="tSteer" style="pointer-events:none;background:none;border-color:transparent;backdrop-filter:none">
+  <button class="tpad" id="tLeft" aria-label="Влево">◀</button>
+  <button class="tpad" id="tRight" aria-label="Вправо">▶</button>
+ </div>
+ <button class="tpad" id="tBrake" aria-label="Тормоз">ТОРМОЗ</button>
+ <button class="tpad" id="tGas" aria-label="Газ">ГАЗ</button>
+ <div id="tSwitches">
+  <button class="tpad" id="tAwd" aria-label="Полный привод">AWD</button>
+  <button class="tpad" id="tDiff" aria-label="Блокировка">БЛОК.</button>
+  <button class="tpad" id="tLow" aria-label="Пониженная">LOW</button>
+  <button class="tpad" id="tWinch" aria-label="Лебёдка">ЛЕБЁДКА</button>
+ </div>
+</div>
+<div id="rotateTip"><div><div class="tipIcon">⟳</div><b>Поверните телефон</b><span>В горизонтальном положении дорога и кнопки удобнее. Можно играть и так.</span><button id="rotateOk">Играть так</button></div></div>
 <div id="loading" class="full"><div class="loadBox"><div class="loadBrand">MUDLOCK<span>63</span></div><div id="loadPct">0%</div><div class="loadTrack"><div id="loadBar"></div></div><div id="loadLabel">Подготовка…</div></div></div>
 <script id="challengeData" type="application/json"></script>
 <script type="module">
@@ -238,6 +305,7 @@ const progress=(pct,label)=>{
  if(label&&lblEl)lblEl.textContent=label;
  return new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))
 };
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 window.addEventListener('error',e=>fail(e.error||e));
 window.addEventListener('unhandledrejection',e=>fail(e.reason));
 // Same pinned CDN release, packed so a downloaded copy works without a connection.
@@ -259,6 +327,7 @@ async function loadThree(){
  }finally{for(let url of urls)URL.revokeObjectURL(url)}
 }
 await progress(6,'Загрузка движка 3D…');
+const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0||location.search.includes('mobile');
 const T=await loadThree();
 await progress(20,'Генерация материалов…');
 const {sin,cos,abs,min,max,sqrt,PI,exp,floor,hypot}=Math,TAU=PI*2,V=T.Vector3,C=T.Color,up=new V(0,1,0);
@@ -271,7 +340,7 @@ function noise(x,y,n=256){
  let a=i&(n-1),b=(i+1)&(n-1),c=(j&(n-1))*256,d=((j+1)&(n-1))*256;
  return mix(mix(noiseTable[a+c],noiseTable[b+c],u),mix(noiseTable[a+d],noiseTable[b+d],u),v)
 }
-const gl=new T.WebGLRenderer({canvas:$('world'),antialias:true,powerPreference:'high-performance',alpha:false});
+const gl=new T.WebGLRenderer({canvas:$('world'),antialias:!isTouch,powerPreference:'high-performance',alpha:false});
 gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.04;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.045,245),clock={value:0};
 scene.fog=new T.FogExp2(0xffd69e,.026);
@@ -4153,7 +4222,7 @@ function hud(){
   let msg='';
   if(v.s>cp.s+1.6||abs(v.x-road(v.s))>5.1)msg='Вне маршрута  ·  Backspace для возврата';
   else if(v.anchor)msg='Тяга  '+Math.round(v.tension*12.67)+' кН   ·   F отцепить';
-  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  Q полный привод':!v.diff?'E блокировка дифференциала':!v.low?'Удерживайте Shift для тяги':'F зацепить лебёдку';
+  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  включите AWD':!v.diff?'Включите БЛОК.':!v.low?'Включите LOW для тяги':'Нажмите ЛЕБЁДКА';
   else if(v.s>57&&v.s<64)msg='Сбавьте скорость перед мостом';
   else if(v.s>160&&v.s<205&&abs(v.speed)<1.6)msg='Зомби рядом  ·  Не останавливайтесь';
   else if(v.s>216&&v.s<280&&ice(v.x,v.s)>.42)msg='Гололёд  ·  Держите прямо, не тормозите резко';
@@ -4207,6 +4276,44 @@ $('world').onpointerdown=e=>{if(mode==='drive'&&!cam||mode==='replay'){drag=[e.c
 $('world').onpointermove=e=>{if(drag){orbit-=(e.clientX-drag[0])*.008;elevation=clamp(elevation+(e.clientY-drag[1])*.016,-1.9,4);drag=[e.clientX,e.clientY]}};
 $('world').onpointerup=$('world').onpointercancel=()=>{drag=null};
 $('world').onwheel=e=>{if(mode==='drive'&&!cam||mode==='replay')zoom=clamp(zoom+e.deltaY*.0008,.55,1.74)};
+
+// ===== ????????? ?????????? ??? ???????? =====
+if(isTouch){
+ document.body.classList.add('touch');
+ const hold=(id,code)=>{
+  const el=$(id);if(!el)return;
+  const down=e=>{e.preventDefault();e.stopPropagation();keys.add(code);el.classList.add('press')};
+  const up=e=>{e.preventDefault();e.stopPropagation();keys.delete(code);el.classList.remove('press')};
+  el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+ };
+ hold('tLeft','KeyA');hold('tRight','KeyD');hold('tGas','KeyW');hold('tBrake','KeyS');
+ const toggle=(id,fn)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn();el.classList.add('press');setTimeout(()=>el.classList.remove('press'),140)})};
+ toggle('tAwd',()=>{state.awd=!state.awd;sound.knock(1.55)});
+ toggle('tDiff',()=>{state.diff=!state.diff;sound.knock(1)});
+ toggle('tLow',()=>{state.low=!state.low;sound.knock(1.2)});
+ toggle('tWinch',()=>hook());
+ const syncTouch=()=>{
+  $('tAwd').classList.toggle('on',!!state.awd);
+  $('tDiff').classList.toggle('on',!!state.diff);
+  $('tLow').classList.toggle('on',!!state.low);
+  $('tWinch').classList.toggle('on',!!state.anchor);
+ };
+ setInterval(syncTouch,120);
+ // ?????? HUD ???? ???????? ???????
+ for(const [id,fn] of [['awd',()=>{state.awd=!state.awd;sound.knock(1.55)}],['diff',()=>{state.diff=!state.diff;sound.knock(1)}],['low',()=>{state.low=!state.low;sound.knock(1.2)}],['winch',()=>hook()]]){
+  $(id).addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){e.preventDefault();e.stopPropagation();fn()}})
+ }
+ // ????????? ????????? ??????? ? ???????? (?????? ??? ?????? ??????)
+ let tipShown=false;
+ const tip=$('rotateTip');
+ $('rotateOk').onclick=()=>{tip.classList.remove('show')};
+ const maybeTip=()=>{if(mode!=='drive'||tipShown)return;if(innerHeight>innerWidth){tip.classList.add('show');tipShown=true}};
+ window.addEventListener('orientationchange',maybeTip);
+ setInterval(maybeTip,900);
+}
+
 // Reuse a static shadow map. Under sustained load, stagger offscreen passes
 // instead of reducing the resolution or slowing the fixed-step simulation.
 const passes=(()=>{
@@ -4240,7 +4347,7 @@ const passes=(()=>{
 })();
 let frameId=0,previous=0,bank=0;
 function resize(){
- const w=innerWidth,h=innerHeight;gl.setPixelRatio(min(devicePixelRatio,1.5,2048/w));gl.setSize(w,h,false);camera.aspect=w/h;
+ const w=innerWidth,h=innerHeight;const maxDPR=isTouch?1.25:1.5;gl.setPixelRatio(min(devicePixelRatio,maxDPR,2048/w));gl.setSize(w,h,false);camera.aspect=w/h;
  snap=true;frameId=0
 }
 window.addEventListener('resize',resize);

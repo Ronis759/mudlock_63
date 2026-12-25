@@ -2,33 +2,42 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>MUDLOCK 63 — играть онлайн</title>
-<meta name="description" content="MUDLOCK 63 — 3D-игра про внедорожник на северном хребте: грязь, бревенчатый мост, болото, зомби и снежный подъём.">
+<meta name="description" content="MUDLOCK 63 — 3D-игра про внедорожник на северном хребте: грязь, мост, болото, зомби, снежный подъём и водопад. Работает на iPhone как PWA.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MUDLOCK 63">
+<meta name="theme-color" content="#10181a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="MUDLOCK 63">
-<meta property="og:description" content="Пять этапов, одна трасса. Запустите заезд прямо в браузере.">
+<meta property="og:description" content="Шесть этапов, одна трасса. Играйте в браузере или установите на iPhone.">
 <meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26333b 0%,#11171b 55%,#0a0d10 100%);color:#f2f6f8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:min(620px,100%);background:rgba(18,24,28,.86);border:1px solid rgba(255,190,36,.28);border-radius:20px;padding:38px 36px;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;text-align:center}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#26333b 0%,#11171b 55%,#0a0d10 100%);color:#f2f6f8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.card{width:min(620px,100%);background:rgba(18,24,28,.86);border:1px solid rgba(255,190,36,.28);border-radius:20px;padding:clamp(24px,5vw,38px);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;text-align:center}
 .tag{display:inline-block;letter-spacing:.22em;font-size:11px;font-weight:700;color:#ffbe24;text-transform:uppercase;margin-bottom:14px}
 h1{font-size:clamp(40px,9vw,68px);letter-spacing:.02em;line-height:1;color:#ffbe24;font-weight:900}
-.sub{margin:14px 0 26px;color:#b9c8d0;font-size:15px}
-.stages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px}
+.sub{margin:14px 0 22px;color:#b9c8d0;font-size:14px}
+.stages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
 .stages span{padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:12px;color:#dbe6ec;background:rgba(255,255,255,.04)}
 .stages span b{color:#ffbe24;margin-right:6px}
-.play{display:inline-flex;align-items:center;gap:12px;background:#ffbe24;color:#13191c;font-weight:900;font-size:18px;letter-spacing:.04em;text-decoration:none;padding:16px 40px;border-radius:10px;box-shadow:0 10px 30px rgba(255,190,36,.28);transition:transform .15s,box-shadow .15s}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#ffbe24;color:#13191c;font-weight:900;font-size:18px;letter-spacing:.04em;text-decoration:none;padding:16px 44px;border-radius:10px;box-shadow:0 10px 30px rgba(255,190,36,.28);transition:transform .15s,box-shadow .15s;min-height:52px}
 .play:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,190,36,.42)}
-.note{margin-top:22px;font-size:12px;color:#81939d}
+.note{margin-top:20px;font-size:12px;color:#81939d}
 .note a{color:#a9bfca}
+.install{margin-top:16px;font-size:12px;color:#d3dfe5;border:1px dashed rgba(255,190,36,.4);border-radius:8px;padding:10px 12px;display:none}
 </style>
 </head>
 <body>
 <main class="card">
  <div class="tag">Северный хребет · 6 этапов</div>
  <h1>MUDLOCK 63</h1>
- <p class="sub">Внедорожник, грязь и шесть испытаний на одной трассе. Выберите этап и прорвитесь до финиша.</p>
+ <p class="sub">Внедорожник, грязь и шесть испытаний на одной трассе. Сенсорное управление на телефоне.</p>
  <div class="stages">
   <span><b>01</b>Грязевая колея</span>
   <span><b>02</b>Бревенчатый мост</span>
@@ -38,8 +47,18 @@ h1{font-size:clamp(40px,9vw,68px);letter-spacing:.02em;line-height:1;color:#ffbe
   <span><b>06</b>Водопад</span>
  </div>
  <a class="play" href="game.html">▶ ИГРАТЬ</a>
- <p class="note">Управление: W A S D · Q полный привод · E блокировка · Shift пониженная · F лебёдка · H помощь<br>
+ <div class="install" id="installTip">Чтобы добавить на главный экран iPhone: нажмите «Поделиться» ⬆️ в Safari → «На экран «Домой»».</div>
+ <p class="note">Телефон: кнопки ◀ ▶, ГАЗ, ТОРМОЗ, AWD, БЛОК., LOW, ЛЕБЁДКА<br>
+ Компьютер: W A S D · Q · E · Shift · F · H помощь<br>
  Исходный код: <a href="https://github.com/Ronis759/mudlock_63">github.com/Ronis759/mudlock_63</a></p>
 </main>
+<script>
+if('ontouchstart' in window||navigator.maxTouchPoints>0){
+ document.getElementById('installTip').style.display='block';
+}
+if('serviceWorker' in navigator){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
 </body>
 </html>
