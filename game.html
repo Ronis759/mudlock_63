@@ -157,52 +157,48 @@ h2{font-size:30px;margin:12px 0 18px;text-transform:uppercase;letter-spacing:.03
 @media(max-aspect-ratio:6/5){#targetTime{right:var(--edge);left:auto;top:calc(3vh + 58px);transform:none;font-size:10px}}
 @media(max-height:670px){#modal .sheet{padding:16px}#modal .line{padding:6px 0}#modal h2{margin:6px 0 10px;font-size:22px}#modal .start{margin-top:11px;height:43px}#modal #exitRun{margin-top:8px;padding:10px 12px}#finishTime{font-size:32px;margin-bottom:8px}#main #edition.challenge{display:flex;font-size:9px}}
 
-/* ===== ????????? ????????? ?????????? ===== */
+
+/* ===== ?????????? ????????? ?????: ???????? ?????, ?????? ????? ===== */
 html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body.touch{-webkit-user-select:none;user-select:none}
-#touchUI{z-index:7;pointer-events:none;display:none;position:fixed;inset:0}
+#touchUI{z-index:7;pointer-events:none;position:fixed;inset:0;display:none}
 body.touch #touchUI{display:block}
 body.touch #hud #drive{display:none}
-body.touch #hud #tele{right:calc(10px + env(safe-area-inset-right));bottom:auto;top:calc(64px + env(safe-area-inset-top));width:150px;padding:8px 10px}
-body.touch #hud #speed{font-size:32px;min-width:38px}
-body.touch #hud #route{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));padding:5px 10px}
-body.touch #hud .chrono{top:calc(8px + env(safe-area-inset-top));left:auto;right:calc(168px + env(safe-area-inset-right));transform:none;padding:5px 9px;font-size:14px}
-body.touch #hud .message{bottom:calc(170px + env(safe-area-inset-bottom));width:min(78vw,420px);font-size:11px;padding:7px 10px}
-body.touch #chrome{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
-body.touch #brand{font-size:10px;gap:7px;height:32px}
-body.touch #brand svg{width:30px;height:22px}
+body.touch #hud #tele{right:calc(14px + env(safe-area-inset-right));bottom:auto;top:calc(58px + env(safe-area-inset-top));width:158px;padding:8px 12px}
+body.touch #hud #speed{font-size:34px;min-width:42px}
+body.touch #hud #route{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));padding:6px 12px}
+body.touch #hud .chrono{top:calc(8px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);padding:5px 10px;font-size:14px}
+body.touch #hud .message{bottom:calc(168px + env(safe-area-inset-bottom));width:min(56vw,420px);font-size:11px;padding:7px 10px}
+body.touch #chrome{padding-top:calc(6px + env(safe-area-inset-top));padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+body.touch #brand{font-size:10px;gap:7px;height:30px}
+body.touch #brand svg{width:28px;height:20px}
 body.touch .tool{width:34px;height:34px}
-.tpad{position:relative;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;
- border:1px solid rgba(255,255,255,.28);background:rgba(12,20,23,.56);backdrop-filter:blur(8px);color:#fff;
- font:700 12px var(--font);letter-spacing:.06em;text-transform:uppercase;border-radius:14px;transition:background .08s,border-color .08s,transform .08s}
-.tpad.press{background:rgba(255,186,50,.9);color:#13191c;border-color:#ffda7c;transform:scale(.96)}
-#tSteer{position:fixed;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));width:178px;height:132px;border-radius:22px;padding:8px;gap:8px;background:none;border-color:transparent;backdrop-filter:none;pointer-events:none;display:flex}
-#tSteer .tpad{position:relative;flex:1;height:100%;font-size:22px;border-radius:16px}
-#tGas{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;font-size:13px;background:rgba(255,186,50,.28);border-color:#ffba3288;color:#ffd47a}
-#tBrake{position:fixed;right:calc(96px + env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;font-size:11px}
-#tSwitches{position:fixed;left:calc(198px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,62px);gap:6px;pointer-events:auto}
-#tSwitches .tpad{position:relative;height:38px;font-size:10px;border-radius:9px;padding:0 4px}
-#tSwitches .tpad.on{background:#ffba32;color:#13191c;border-color:#ffda7c}
-#rotateTip{position:fixed;z-index:12;inset:0;display:none;place-items:center;background:rgba(6,12,14,.92);pointer-events:auto;text-align:center;padding:24px}
+/* ????????: ??????????????, ?? ??????????? ?????? */
+#stickBase{position:fixed;left:calc(26px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));
+ width:128px;height:128px;border-radius:50%;pointer-events:auto;touch-action:none;
+ background:radial-gradient(circle,rgba(16,26,30,.28) 0%,rgba(12,20,24,.36) 62%,rgba(12,20,24,.14) 100%);
+ border:1px solid rgba(255,255,255,.16);box-shadow:0 0 24px rgba(0,0,0,.16) inset}
+#stickBase:before,#stickBase:after{content:"";position:absolute;background:rgba(255,255,255,.12);pointer-events:none}
+#stickBase:before{left:50%;top:14px;bottom:14px;width:1px}
+#stickBase:after{top:50%;left:14px;right:14px;height:1px}
+#stickKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,rgba(255,214,120,.92),rgba(255,186,50,.72));
+ border:1px solid rgba(255,235,180,.75);box-shadow:0 3px 14px rgba(0,0,0,.35);transition:transform .04s linear}
+#stickBase.active #stickKnob{background:radial-gradient(circle at 35% 30%,rgba(255,226,150,.98),rgba(255,186,50,.9))}
+#stickBase .stickHint{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font:600 9px var(--font);letter-spacing:.14em;color:rgba(255,255,255,.45);pointer-events:none}
+/* ?????? ?????: AWD, ????., LOW, ??????? */
+#tSwitches{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+ display:flex;gap:8px;pointer-events:auto}
+#tSwitches .tpad{position:relative;min-width:88px;height:46px;padding:0 14px;border-radius:10px;font-size:11px;
+ background:rgba(12,20,24,.46);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);color:#e6eff2}
+#tSwitches .tpad.on{background:rgba(255,186,50,.92);color:#14191b;border-color:#ffda7c}
+#tSwitches .tpad.press{transform:scale(.95)}
+/* ????? ?????????? ??????????? */
+#rotateTip{position:fixed;z-index:20;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at 50% 42%,#1a2a2e,#0a1114 75%);pointer-events:auto;text-align:center;padding:24px}
 #rotateTip.show{display:grid}
-#rotateTip .tipIcon{font-size:46px;color:var(--accent);margin-bottom:12px}
-#rotateTip b{display:block;font-size:18px;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
-#rotateTip span{font-size:12px;color:#b7c6cc;display:block;margin-bottom:18px;max-width:280px}
-#rotateTip button{background:var(--accent);color:#13191c;padding:12px 22px;border-radius:6px;font-weight:800;font-size:12px}
-@media(orientation:portrait){
- #tSteer{bottom:calc(200px + env(safe-area-inset-bottom));width:150px;height:112px}
- #tGas{right:calc(10px + env(safe-area-inset-right));bottom:calc(224px + env(safe-area-inset-bottom));width:72px;height:72px}
- #tBrake{right:calc(92px + env(safe-area-inset-right));bottom:calc(222px + env(safe-area-inset-bottom));width:60px;height:60px}
- #tSwitches{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr)}
- #tSwitches .tpad{height:46px}
- body.touch #hud .message{bottom:calc(292px + env(safe-area-inset-bottom));width:min(84vw,420px)}
-}
-@media(max-height:460px){
- #tSteer{height:110px;width:150px}
- #tGas{width:66px;height:66px;bottom:calc(86px + env(safe-area-inset-bottom))}
- #tBrake{width:56px;height:56px;bottom:calc(86px + env(safe-area-inset-bottom))}
- #tSwitches .tpad{height:34px}
-}
+#rotateTip .tipIcon{font-size:50px;color:var(--accent);margin-bottom:14px}
+#rotateTip b{display:block;font-size:20px;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
+#rotateTip span{font-size:13px;color:#b7c6cc;display:block;max-width:300px}
 </style></head>
 <body>
 <canvas id="world"></canvas><div class="full" id="vignette"></div>
@@ -254,8 +250,8 @@ body.touch .tool{width:34px;height:34px}
  <div class="kicker" id="caption">Северный хребет</div>
  <div id="controls">
  <h2>??????????</h2>
- <div class="line">??? / ?????? ? ?????? ???<span>?????? ??? / ?????? &nbsp;?&nbsp; W S</span></div>
- <div class="line">???????<span>? ? &nbsp;?&nbsp; A D</span></div>
+ <div class="line">??? / ?????? ? ?????? ???<span>???????? ?????? / ????? &nbsp;?&nbsp; W S</span></div>
+ <div class="line">???????<span>???????? ????? / ?????? &nbsp;?&nbsp; A D</span></div>
  <div class="line">?????? ?????? / ??????????<span>AWD &nbsp;?&nbsp; ????. &nbsp;?&nbsp; Q / E</span></div>
  <div class="line">?????????? ????????<span>LOW &nbsp;?&nbsp; Shift</span></div>
  <div class="line">???????? / ???????? ???????<span>??????? &nbsp;?&nbsp; F</span></div>
@@ -274,13 +270,12 @@ body.touch .tool{width:34px;height:34px}
  <button class="start" id="back">Продолжить</button>
  <button class="secondary" id="exitRun" hidden>Завершить и выйти</button>
 </div></div>
+
 <div id="touchUI">
- <div id="tSteer" style="pointer-events:none;background:none;border-color:transparent;backdrop-filter:none">
-  <button class="tpad" id="tLeft" aria-label="Влево">◀</button>
-  <button class="tpad" id="tRight" aria-label="Вправо">▶</button>
+ <div id="stickBase" aria-label="Джойстик управления">
+  <div id="stickKnob"></div>
+  <div class="stickHint">РУЛЬ / ГАЗ</div>
  </div>
- <button class="tpad" id="tBrake" aria-label="Тормоз">ТОРМОЗ</button>
- <button class="tpad" id="tGas" aria-label="Газ">ГАЗ</button>
  <div id="tSwitches">
   <button class="tpad" id="tAwd" aria-label="Полный привод">AWD</button>
   <button class="tpad" id="tDiff" aria-label="Блокировка">БЛОК.</button>
@@ -288,7 +283,7 @@ body.touch .tool{width:34px;height:34px}
   <button class="tpad" id="tWinch" aria-label="Лебёдка">ЛЕБЁДКА</button>
  </div>
 </div>
-<div id="rotateTip"><div><div class="tipIcon">⟳</div><b>Поверните телефон</b><span>В горизонтальном положении дорога и кнопки удобнее. Можно играть и так.</span><button id="rotateOk">Играть так</button></div></div>
+<div id="rotateTip"><div><div class="tipIcon">⟳</div><b>Поверните устройство</b><span>Игра работает только в горизонтальном режиме. Поверните телефон или планшет боком.</span></div></div>
 <div id="loading" class="full"><div class="loadBox"><div class="loadBrand">MUDLOCK<span>63</span></div><div id="loadPct">0%</div><div class="loadTrack"><div id="loadBar"></div></div><div id="loadLabel">Подготовка…</div></div></div>
 <script id="challengeData" type="application/json"></script>
 <script type="module">
@@ -4222,7 +4217,7 @@ function hud(){
   let msg='';
   if(v.s>cp.s+1.6||abs(v.x-road(v.s))>5.1)msg='Вне маршрута  ·  Backspace для возврата';
   else if(v.anchor)msg='Тяга  '+Math.round(v.tension*12.67)+' кН   ·   F отцепить';
-  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  включите AWD':!v.diff?'Включите БЛОК.':!v.low?'Включите LOW для тяги':'Нажмите ЛЕБЁДКА';
+  else if(v.gas&&abs(v.speed)<1.46&&v.mud>.1)msg=!v.awd?'Глубокая колея  ·  AWD':!v.diff?'Включите БЛОК.':!v.low?'Включите LOW для тяги':'Нажмите ЛЕБЁДКА';
   else if(v.s>57&&v.s<64)msg='Сбавьте скорость перед мостом';
   else if(v.s>160&&v.s<205&&abs(v.speed)<1.6)msg='Зомби рядом  ·  Не останавливайтесь';
   else if(v.s>216&&v.s<280&&ice(v.x,v.s)>.42)msg='Гололёд  ·  Держите прямо, не тормозите резко';
@@ -4277,41 +4272,63 @@ $('world').onpointermove=e=>{if(drag){orbit-=(e.clientX-drag[0])*.008;elevation=
 $('world').onpointerup=$('world').onpointercancel=()=>{drag=null};
 $('world').onwheel=e=>{if(mode==='drive'&&!cam||mode==='replay')zoom=clamp(zoom+e.deltaY*.0008,.55,1.74)};
 
-// ===== ????????? ?????????? ??? ???????? =====
+
+// ===== ?????????? ????????? ?????: ???????? + ?????? ?????? =====
 if(isTouch){
  document.body.classList.add('touch');
- const hold=(id,code)=>{
-  const el=$(id);if(!el)return;
-  const down=e=>{e.preventDefault();e.stopPropagation();keys.add(code);el.classList.add('press')};
-  const up=e=>{e.preventDefault();e.stopPropagation();keys.delete(code);el.classList.remove('press')};
-  el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);
-  el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
-  el.addEventListener('contextmenu',e=>e.preventDefault());
+ const tip=$('rotateTip');
+ const checkOrientation=()=>{
+  const landscape=innerWidth>innerHeight;
+  tip.classList.toggle('show',!landscape);
+  if(!landscape){keys.clear();stickReset()}
  };
- hold('tLeft','KeyA');hold('tRight','KeyD');hold('tGas','KeyW');hold('tBrake','KeyS');
- const toggle=(id,fn)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn();el.classList.add('press');setTimeout(()=>el.classList.remove('press'),140)})};
+ window.addEventListener('orientationchange',()=>setTimeout(checkOrientation,120));
+ window.addEventListener('resize',checkOrientation);
+ setInterval(checkOrientation,400);
+ // ????????????? ?????
+ const toggle=(id,fn)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn();el.classList.add('press');setTimeout(()=>el.classList.remove('press'),130)})};
  toggle('tAwd',()=>{state.awd=!state.awd;sound.knock(1.55)});
  toggle('tDiff',()=>{state.diff=!state.diff;sound.knock(1)});
  toggle('tLow',()=>{state.low=!state.low;sound.knock(1.2)});
  toggle('tWinch',()=>hook());
- const syncTouch=()=>{
+ setInterval(()=>{
   $('tAwd').classList.toggle('on',!!state.awd);
   $('tDiff').classList.toggle('on',!!state.diff);
   $('tLow').classList.toggle('on',!!state.low);
   $('tWinch').classList.toggle('on',!!state.anchor);
- };
- setInterval(syncTouch,120);
- // ?????? HUD ???? ???????? ???????
+ },120);
  for(const [id,fn] of [['awd',()=>{state.awd=!state.awd;sound.knock(1.55)}],['diff',()=>{state.diff=!state.diff;sound.knock(1)}],['low',()=>{state.low=!state.low;sound.knock(1.2)}],['winch',()=>hook()]]){
   $(id).addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){e.preventDefault();e.stopPropagation();fn()}})
  }
- // ????????? ????????? ??????? ? ???????? (?????? ??? ?????? ??????)
- let tipShown=false;
- const tip=$('rotateTip');
- $('rotateOk').onclick=()=>{tip.classList.remove('show')};
- const maybeTip=()=>{if(mode!=='drive'||tipShown)return;if(innerHeight>innerWidth){tip.classList.add('show');tipShown=true}};
- window.addEventListener('orientationchange',maybeTip);
- setInterval(maybeTip,900);
+ // ???????? ????????: Y -> ???/??????, X -> ???????
+ const base=$('stickBase'),knob=$('stickKnob');
+ let stickId=null,stickX=0,stickY=0;
+ const R=44,DEAD=.16;
+ function stickReset(){
+  stickId=null;stickX=stickY=0;base.classList.remove('active');
+  knob.style.transform='translate(0px,0px)';
+  keys.delete('KeyW');keys.delete('KeyS');keys.delete('KeyA');keys.delete('KeyD')
+ }
+ function stickMove(e){
+  const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let dx=e.clientX-cx,dy=e.clientY-cy,len=hypot(dx,dy);
+  if(len>R){dx=dx/len*R;dy=dy/len*R;len=R}
+  knob.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+  const nx=dx/R,ny=dy/R;
+  stickX=abs(nx)>DEAD?nx:0;stickY=abs(ny)>DEAD?ny:0;
+  keys.delete('KeyW');keys.delete('KeyS');keys.delete('KeyA');keys.delete('KeyD');
+  if(stickY<0)keys.add('KeyW'); else if(stickY>0)keys.add('KeyS');
+  if(stickX<0)keys.add('KeyA'); else if(stickX>0)keys.add('KeyD');
+ }
+ base.addEventListener('pointerdown',e=>{
+  e.preventDefault();e.stopPropagation();
+  stickId=e.pointerId;try{base.setPointerCapture(e.pointerId)}catch{}base.classList.add('active');stickMove(e)
+ });
+ base.addEventListener('pointermove',e=>{if(e.pointerId===stickId){e.preventDefault();stickMove(e)}});
+ base.addEventListener('pointerup',e=>{if(e.pointerId===stickId)stickReset()});
+ base.addEventListener('pointercancel',e=>{if(e.pointerId===stickId)stickReset()});
+ base.addEventListener('lostpointercapture',()=>{if(stickId!==null)stickReset()});
+ checkOrientation();
 }
 
 // Reuse a static shadow map. Under sustained load, stagger offscreen passes
